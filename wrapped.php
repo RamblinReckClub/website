@@ -47,8 +47,17 @@
 		return number_format($n).' '.(($n == 1) ? $one : (($many === null) ? $one.'s' : $many));
 	}
 	function w_e($s) { return htmlspecialchars((string)$s); }
+	// Where they and their family finished, saying only what is worth celebrating: a
+	// place in the top half of the family, and the family's in the top half of all.
+	// Wrapped never tells anyone they came last.
+	function w_family_line($family) {
+		$parts = array();
+		if ($family['size'] >= 3 && $family['rank'] <= ceil($family['size'] / 2)) { $parts[] = w_ord($family['rank']).' of '.(int)$family['size'].' in the family'; }
+		if ($family['standing'] <= ceil($family['families'] / 2)) { $parts[] = 'the family finished '.w_ord($family['standing']).' of '.(int)$family['families']; }
+		return (count($parts) > 0) ? ucfirst(implode(', and ', $parts)).'.' : '';
+	}
 	function w_initials($person) {
-		return w_e(strtoupper(substr($person['firstName'], 0, 1).substr($person['lastName'], 0, 1)));
+		return w_e(wrapped_initials($person['firstName'], $person['lastName']));
 	}
 ?>
 
@@ -58,52 +67,7 @@
 <body>
 <?php require "partials/header.php"; ?>
 
-<style>
-	.w-admin { border: 1px solid #dee2e6; border-radius: 8px; padding: .75rem 1rem; margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
-	.w-admin form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0; }
-	.w-admin select { width: auto; }
-	.w-admin .w-state { font-size: .82rem; color: #6c757d; margin-left: auto; }
-	.w-admin .w-state b { color: #212529; }
-	.w-admin .w-left { margin-left: 0; margin-right: auto; }
-	.w-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 2rem; }
-	.w-card { border-radius: 12px; padding: 1.5rem 1.6rem; min-height: 300px; display: flex; flex-direction: column; }
-	.w-wide { grid-column: 1 / -1; min-height: 0; padding: 2.2rem 1.6rem; }
-	.w-navy { background: #00263A; color: #fff; }
-	.w-gold { background: #B3A369; color: #00263A; }
-	.w-cream { background: #f5f1e3; color: #00263A; }
-	.w-kicker { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: .5rem; opacity: .75; }
-	.w-navy .w-kicker { color: #decc80; opacity: 1; }
-	.w-big { font-family: 'Roboto Slab', Georgia, serif; font-weight: 700; font-size: 3.6rem; line-height: 1; margin: 0 0 .6rem; }
-	.w-head { font-family: 'Roboto Slab', Georgia, serif; font-weight: 700; font-size: 1.45rem; line-height: 1.25; margin: 0 0 .7rem; }
-	.w-wide .w-head { font-size: 2.2rem; margin-bottom: .5rem; }
-	.w-card p { margin: 0 0 .8rem; font-size: .95rem; line-height: 1.5; }
-	.w-card p:last-child { margin-bottom: 0; }
-	.w-wide p { font-size: 1.05rem; max-width: 46rem; }
-	.w-foot { margin-top: auto; padding-top: 1rem; font-size: .88rem; font-weight: 700; }
-	.w-navy .w-foot { color: #decc80; }
-	.w-list { list-style: none; padding: 0; margin: 0; }
-	.w-list li { display: flex; align-items: center; gap: 10px; padding: .3rem 0; font-size: .95rem; border-bottom: 1px solid rgba(0, 38, 58, .12); }
-	.w-list li:last-child { border-bottom: 0; }
-	.w-list span { flex: 1; min-width: 0; }
-	.w-list b { flex: none; }
-	.w-avatar { flex: none; width: 30px; height: 30px; border-radius: 50%; background: #B3A369; color: #fff; font-size: .72rem; font-weight: 700; line-height: 30px; text-align: center; font-style: normal; }
-	.w-bars { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) 2rem; gap: .5rem .6rem; align-items: center; font-size: .9rem; }
-	.w-bars i { display: block; height: 10px; border-radius: 5px; background: #decc80; }
-	.w-bars b { text-align: right; }
-	.w-months { display: flex; align-items: flex-end; gap: 5px; height: 84px; }
-	.w-months i { flex: 1; background: rgba(0, 38, 58, .3); border-radius: 3px 3px 0 0; min-height: 2px; }
-	.w-months i.peak { background: #00263A; }
-	.w-monthkey { display: flex; gap: 5px; font-size: .7rem; text-align: center; margin: 4px 0 .8rem; }
-	.w-monthkey span { flex: 1; }
-	.w-sign { font-family: 'Roboto Slab', Georgia, serif; color: #decc80; margin-top: 1rem; }
-	@media (max-width: 767px) {
-		.w-grid { grid-template-columns: minmax(0, 1fr); }
-		.w-card { min-height: 0; }
-		.w-big { font-size: 2.8rem; }
-		.w-wide .w-head { font-size: 1.7rem; }
-		.w-admin .w-state { margin-left: 0; }
-	}
-</style>
+<link rel="stylesheet" href="/css/wrapped.css?v=<?php echo filemtime(dirname(__FILE__).'/css/wrapped.css'); ?>">
 
 <div class="container">
 	<?php if ($isAdmin == 1): ?>
@@ -212,14 +176,19 @@
 		<div class="w-grid">
 			<div class="w-card w-wide w-navy">
 				<div class="w-kicker">Reck Club Wrapped &middot; <?php echo $year; ?></div>
-				<h1 class="w-head"><?php echo $name; ?>, what a <?php echo $w['firstYear'] ? 'first year' : 'year'; ?>.</h1>
+				<?php if ($w['events'] >= 10): ?>
+					<h1 class="w-head"><?php echo $name; ?>, what a <?php echo $w['firstYear'] ? 'first year' : 'year'; ?>.</h1>
+				<?php else: ?>
+					<h1 class="w-head"><?php echo $name; ?>, here&rsquo;s your <?php echo $year; ?>.</h1>
+				<?php endif; ?>
 				<?php if ($w['firstYear'] && $w['events'] >= 10): ?>
 					<p>You walked into <?php echo w_e($first['eventName']); ?> on <?php echo date('F j', strtotime($first['eventDate'])); ?> as the new one. <?php echo w_n($w['events'], 'event'); ?> later, it is hard to picture the club without you.</p>
 				<?php elseif ($w['events'] >= 10): ?>
 					<p>It started with <?php echo w_e($first['eventName']); ?> on <?php echo date('F j', strtotime($first['eventDate'])); ?>, and you did not slow down. Here is your <?php echo $year; ?>, the way the club saw it.</p>
 				<?php else: ?>
-					<p>It started with <?php echo w_e($first['eventName']); ?> on <?php echo date('F j', strtotime($first['eventDate'])); ?>. Here is your <?php echo $year; ?>, the way the club saw it.</p>
+					<p>It started with <?php echo w_e($first['eventName']); ?> on <?php echo date('F j', strtotime($first['eventDate'])); ?>, and the club was glad to have you there. Here is your year, the way the club saw it.</p>
 				<?php endif; ?>
+				<button type="button" class="btn w-play" data-ws-open><i class="fas fa-play" aria-hidden="true"></i> Play your Wrapped</button>
 			</div>
 
 			<div class="w-card w-gold">
@@ -229,15 +198,21 @@
 					<?php if ($w['perWeek'] >= 2): ?>
 						That is about <?php echo (int)$w['perWeek']; ?> events a week, every week, since <?php echo date('F', strtotime($first['eventDate'])); ?>.
 					<?php else: ?>
-						<?php echo w_n($w['events'], 'event'); ?>, and <?php echo w_n($w['points'], 'point'); ?> to show for it.
+						<?php if ($w['points'] > 0): ?><?php echo w_n($w['events'], 'event'); ?>, and <?php echo w_n($w['points'], 'point'); ?> to show for it.<?php endif; ?>
 					<?php endif; ?>
 					<?php if ($ahead > 0): ?>
 						The average member made it to <?php echo (int)$w['clubAverage']; ?>. You cleared that by <?php echo (int)$ahead; ?>.
 					<?php else: ?>
-						Somebody noticed you at every single one.
+						<?php echo ($w['events'] == 1) ? 'Somebody was glad to see you there.' : 'Somebody noticed you at every single one.'; ?>
 					<?php endif; ?>
 				</p>
-				<div class="w-foot"><?php echo w_n($w['points'], 'point'); ?> &middot; <?php echo w_ord($w['rank']); ?> of <?php echo $w['clubSize']; ?> in the club<?php echo ($w['topPercent'] <= 50) ? ' &middot; top '.$w['topPercent'].'%' : ''; ?></div>
+				<?php $foot = array();
+				if ($w['points'] > 0) { $foot[] = w_n($w['points'], 'point'); }
+				if ($w['topPercent'] <= 50) { $foot[] = w_ord($w['rank']).' of '.$w['clubSize'].' in the club'; }
+				if ($w['topPercent'] <= 50 && $w['rank'] > 1) { $foot[] = 'top '.$w['topPercent'].'%'; } ?>
+				<?php if (count($foot) > 0): ?>
+					<div class="w-foot"><?php echo implode(' &middot; ', $foot); ?></div>
+				<?php endif; ?>
 			</div>
 
 			<div class="w-card w-cream">
@@ -266,33 +241,41 @@
 				<div class="w-kicker">Your type</div>
 				<h2 class="w-head"><?php echo w_e($w['persona']); ?></h2>
 				<p><?php echo w_e($w['personaLine']); ?></p>
-				<div class="w-bars">
-					<?php foreach ($types as $type => $n): ?>
-						<span><?php echo ucfirst($type); ?></span>
-						<span><i style="width: <?php echo ($typeMax > 0) ? max(2, round($n / $typeMax * 100)) : 2; ?>%"></i></span>
-						<b><?php echo (int)$n; ?></b>
-					<?php endforeach; ?>
-				</div>
+				<?php if (count(array_filter($types)) >= 2): ?>
+					<div class="w-bars">
+						<?php foreach (array_filter($types) as $type => $n): ?>
+							<span><?php echo ucfirst($type); ?></span>
+							<span><i style="width: <?php echo max(2, round($n / $typeMax * 100)); ?>%"></i></span>
+							<b><?php echo (int)$n; ?></b>
+						<?php endforeach; ?>
+					</div>
+				<?php endif; ?>
 				<?php if ($w['points'] > 0): ?>
 					<div class="w-foot"><?php echo ucfirst($w['pointsType']); ?> events are where your points came from: <?php echo number_format($w['pointsTypeTotal']); ?> of your <?php echo number_format($w['points']); ?></div>
 				<?php endif; ?>
 			</div>
 
 			<div class="w-card w-cream">
-				<div class="w-kicker">The ones nobody else went to</div>
-				<h2 class="w-head">
-					<?php if ($cuts[0]['headcount'] == 1): ?>
-						Nobody else made it to <?php echo w_e($cuts[0]['eventName']); ?>. You did.
-					<?php else: ?>
-						Only <?php echo (int)$cuts[0]['headcount']; ?> people made it to <?php echo w_e($cuts[0]['eventName']); ?>. You were one of them.
-					<?php endif; ?>
-				</h2>
-				<p>Anyone can turn up to the big ones. These are the ones that say something about you.</p>
-				<ul class="w-list">
-					<?php foreach ($cuts as $cut): ?>
-						<li><span><?php echo w_e($cut['eventName']); ?> &middot; <?php echo date('M j', strtotime($cut['eventDate'])); ?></span><b><?php echo ($cut['headcount'] == 1) ? 'just you' : (int)$cut['headcount'].' there'; ?></b></li>
-					<?php endforeach; ?>
-				</ul>
+				<?php if (count($cuts) > 0): ?>
+					<div class="w-kicker">The ones nobody else went to</div>
+					<h2 class="w-head">
+						<?php if ($cuts[0]['headcount'] == 1): ?>
+							Nobody else made it to <?php echo w_e($cuts[0]['eventName']); ?>. You did.
+						<?php else: ?>
+							Only <?php echo (int)$cuts[0]['headcount']; ?> people made it to <?php echo w_e($cuts[0]['eventName']); ?>. You were one of them.
+						<?php endif; ?>
+					</h2>
+					<p>Not every event fills the room. You were there for the ones that didn&rsquo;t.</p>
+					<ul class="w-list">
+						<?php foreach ($cuts as $cut): ?>
+							<li><span><?php echo w_e($cut['eventName']); ?> &middot; <?php echo date('M j', strtotime($cut['eventDate'])); ?></span><b><?php echo ($cut['headcount'] == 1) ? 'just you' : (int)$cut['headcount'].' there'; ?></b></li>
+						<?php endforeach; ?>
+					</ul>
+				<?php else: ?>
+					<div class="w-kicker">Your biggest crowd</div>
+					<h2 class="w-head">You were one of <?php echo (int)$w['biggestCrowd']['headcount']; ?> at <?php echo w_e($w['biggestCrowd']['eventName']); ?>.</h2>
+					<p>Some nights the whole club turns out. You were part of this one.</p>
+				<?php endif; ?>
 				<?php if ($w['sport'] && $w['sport']['games'] >= 3): ?>
 					<div class="w-foot"><?php echo w_n($w['sport']['games'], $w['sport']['name'].' event'); ?> this year. They should save you a seat.</div>
 				<?php endif; ?>
@@ -330,8 +313,60 @@
 					<h2 class="w-head">One at a time</h2>
 					<p>You never doubled up on a single day, which is a perfectly sane way to live.</p>
 				<?php endif; ?>
-				<?php if ($w['family']): ?>
-					<div class="w-foot"><?php echo (int)$w['family']['share']; ?>% of the points for <?php echo w_e($w['family']['name']); ?> came from you &middot; <?php echo w_ord($w['family']['rank']); ?> of <?php echo (int)$w['family']['size']; ?> in the family</div>
+				<?php if ($w['family'] && $w['family']['share'] >= 5): ?>
+					<div class="w-foot"><?php echo (int)$w['family']['share']; ?>% of the points for <?php echo w_e($w['family']['name']); ?> came from you<?php if ($w['family']['size'] >= 3 && $w['family']['rank'] <= ceil($w['family']['size'] / 2)): ?> &middot; <?php echo w_ord($w['family']['rank']); ?> of <?php echo (int)$w['family']['size']; ?> in the family<?php endif; ?></div>
+				<?php endif; ?>
+			</div>
+
+			<div class="w-card w-cream">
+				<div class="w-kicker">Your top events</div>
+				<?php if (count($w['series']) > 0): ?>
+					<h2 class="w-head">On repeat: <?php echo w_e($w['series'][0]['name']); ?></h2>
+					<ul class="w-list">
+						<?php foreach ($w['series'] as $i => $s): ?>
+							<li><span class="w-rank"><?php echo $i + 1; ?></span><span><?php echo w_e($s['name']); ?></span><b><?php echo (int)$s['count']; ?>&times;</b></li>
+						<?php endforeach; ?>
+					</ul>
+				<?php else: ?>
+					<h2 class="w-head">Never the same thing twice</h2>
+					<p>Every event you went to this year was a one-off.</p>
+				<?php endif; ?>
+				<?php if ($w['topFan']): ?>
+					<div class="w-foot">
+						<?php echo ($w['topFan']['rank'] <= 3) ? '#'.(int)$w['topFan']['rank'] : 'Top '.(int)$w['topFan']['percent'].'%'; ?>
+						<?php echo w_e($w['topFan']['name']); ?> fan in the club, out of <?php echo (int)$w['topFan']['fans']; ?>
+					</div>
+				<?php endif; ?>
+			</div>
+
+			<div class="w-card w-gold">
+				<div class="w-kicker">Fun facts</div>
+				<ul class="w-facts">
+					<li><i class="fas fa-users" aria-hidden="true"></i>You crossed paths with <?php echo w_n($w['crossedPaths'], 'other member', 'different people'); ?>.</li>
+					<?php foreach ($w['twins'] as $twin): ?>
+						<li><i class="fas fa-user-friends" aria-hidden="true"></i>Your <?php echo w_e($twin['label']); ?> Reck Twin: <?php echo w_e($twin['firstName'].' '.$twin['lastName']); ?>.</li>
+					<?php endforeach; ?>
+					<?php if ($w['rp']): ?>
+						<li><i class="fas fa-handshake" aria-hidden="true"></i>You and your RP, <?php echo w_e($w['rp']['firstName']); ?>, shared <?php echo w_n($w['rp']['together'], 'event'); ?>.</li>
+					<?php endif; ?>
+					<?php if ($w['birthday']): ?>
+						<li><i class="fas fa-birthday-cake" aria-hidden="true"></i>You spent your birthday at <?php echo w_e($w['birthday']['names'][0]); ?>.</li>
+					<?php endif; ?>
+					<?php if (count($cuts) > 0): ?>
+						<li><i class="fas fa-bullhorn" aria-hidden="true"></i>Biggest crowd: <?php echo (int)$w['biggestCrowd']['headcount']; ?> at <?php echo w_e($w['biggestCrowd']['eventName']); ?>.</li>
+					<?php endif; ?>
+					<?php if ($w['busiestWeek']['events'] >= 3): ?>
+						<li><i class="fas fa-calendar-week" aria-hidden="true"></i>Busiest week: <?php echo w_n($w['busiestWeek']['events'], 'event'); ?> from <?php echo date('F j', strtotime($w['busiestWeek']['monday'])); ?>.</li>
+					<?php endif; ?>
+					<?php if ($w['family'] && $w['family']['standing'] <= ceil($w['family']['families'] / 2)): ?>
+						<li><i class="fas fa-home" aria-hidden="true"></i><?php echo w_e($w['family']['name']); ?> finished <?php echo w_ord($w['family']['standing']); ?> of <?php echo (int)$w['family']['families']; ?> families.</li>
+					<?php endif; ?>
+					<?php if ($w['allTime']['since'] > 0 && $w['allTime']['since'] < $year): ?>
+						<li><i class="fas fa-history" aria-hidden="true"></i><?php echo w_n($w['allTime']['events'], 'event'); ?> all-time, since <?php echo (int)$w['allTime']['since']; ?>.</li>
+					<?php endif; ?>
+				</ul>
+				<?php if (count($w['traits']) > 0): ?>
+					<div class="w-foot"><?php echo w_e(implode(' · ', $w['traits'])); ?></div>
 				<?php endif; ?>
 			</div>
 
@@ -342,11 +377,13 @@
 				<div class="w-sign">&mdash; Ramblin&rsquo; Reck Club</div>
 			</div>
 		</div>
+		<?php require "partials/wrappedStory.php"; ?>
 	<?php endif; ?>
 </div>
 
 <?php require "partials/footer.php"; ?>
 <?php require "partials/scripts.php"; ?>
+<script src="/js/wrapped.js?v=<?php echo filemtime(dirname(__FILE__).'/js/wrapped.js'); ?>"></script>
 
 </body>
 
