@@ -7,6 +7,7 @@ $pageTitle = "All Time Events";
 
 <?php
 $pointsInfo = [];
+$pointsInfo["Fall 2026"] = array("Caelyn Grimes", 1222, "Harrison Burnside", 1206, "Sof Zambrano Molina", 1212);
 $pointsInfo["Spring 2026"] = array("Caelyn Grimes", 1222, "Harrison Burnside", 1206, "Sof Zambrano Molina", 1212);
 $pointsInfo["Fall 2025"] = array("Josh Hembree", 1208, "Caelyn Grimes", 1222, "Sof Zambrano Molina", 1212);
 $pointsInfo["Fall 2024"] = array("Matthew Kistner", 1190, "Harrison Burnside", 1206, "Sof Zambrano Molina", 1212);
