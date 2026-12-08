@@ -1,14 +1,14 @@
 <?php $pageTitle = "Reckruitment Process"; ?>
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <?php require "../partials/head.php" ?>
 
 <body>
 <?php require "../partials/public-header.php" ?>
 <div class="container">
 <h2 class="mb-3">Reckruitment Process</h2>
-    <img class="img-responsive mb-2" src="/img/why/RRCPolos21.png" width="100%" alt="Picture of the 2021 RRC Polos">
+    <img class="img-fluid w-100 mb-2" src="/img/why/RRCPolos21.png" alt="Picture of the 2021 RRC Polos">
     <p>Every spring semester, Ramblin’ Reck Club holds Reckruitment in order to take in a new class of probates (probationary members). These probates are selected from a pool of applicants who must first submit an application and attend a series of Reckruitment events.  Email <a href="mailto:membershipchair@reckclub.org">Omkar Tamhane and Holland Feeney</a>, Ramblin' Reck Club Recruitment Chairs, if you have questions or concerns. Find the breakdown of these events below:</p>
 
     <h4 class="mb-3">Overview of the 2027 Application Process and Timeline</h4>
