@@ -114,14 +114,14 @@
 <div id="sixth">
     <div class="spirit">
         <div class="float-left"> <img src="/img/why/polo.png">
-            <p>Ramblin’ Reck Club seeks students who take initiative, lead with passion, and want to share their love for Georgia Tech with the campus community. Reckruitment 2027 begins Saturday, November 22nd with the release of our application. You can find all details <a href="/reckruitment">here</a>! We encourage anyone who values tradition, service, joy, and community to apply. If you have questions about the process or the club, please contact Omkar Tamhane and Holland Feeney (2027 Recruitment Chairs) at <a href="mailto:membershipchair@reckclub.org">membershipchair@reckclub.org
+            <p>Ramblin’ Reck Club seeks students who take initiative, lead with passion, and want to share their love for Georgia Tech with the campus community. Reckruitment 2026 begins Saturday, November 22nd with the release of our application. You can find all details <a href="/reckruitment">here</a>! We encourage anyone who values tradition, service, joy, and community to apply. If you have questions about the process or the club, reach out to our Reckruitment Chair at <a href="mailto:membershipchair@reckclub.org">membershipchair@reckclub.org
             </a>. Go Jackets and To Hell With <g id="52" data-gr-id="52" class="gr_ gr_52 gr-alert gr_spell gr_run_anim ContextualSpelling ins-del multiReplace">georgia</g>!</p> <center><a href="/reckruitment"><img width="300" src="/img/why/info_btn.png"></a></center>
         </div>
     </div><!--.story-->
 </div><!--#third-->
 <div id="seventh">
     <div>
-        <p>© 2027 Ramblin' Reck Club. Find out more info about Reck Club <a href="/">here</a>. THWG LIFE.</p>
+        <p>© <?php echo date("Y"); ?> Ramblin' Reck Club. Find out more info about Reck Club <a href="/">here</a>. THWG LIFE.</p>
     </div><!--.story-->
 </div><!--#fifth-->
 
