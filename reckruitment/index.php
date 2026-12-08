@@ -1,14 +1,14 @@
 <?php $pageTitle = "Reckruitment Process"; ?>
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <?php require "../partials/head.php" ?>
 
 <body>
 <?php require "../partials/public-header.php" ?>
 <div class="container">
-<h2 class="mb-3">Reckruitment Process</h2>
-    <img class="img-responsive mb-2" src="/img/why/RRCPolos21.png" width="100%" alt="Picture of the 2021 RRC Polos">
+    <h2 class="mb-3">Reckruitment Process</h2>
+    <img class="img-fluid w-100 mb-2" src="/img/why/RRCPolos21.png" alt="Picture of the 2021 RRC Polos">
     <p>Every spring semester, Ramblin’ Reck Club holds Reckruitment in order to take in a new class of probates (probationary members). These probates are selected from a pool of applicants who must first submit an application and attend a series of Reckruitment events.  Email <a href="mailto:membershipchair@reckclub.org">Omkar Tamhane and Holland Feeney</a>, Ramblin' Reck Club Recruitment Chairs, if you have questions or concerns. Find the breakdown of these events below:</p>
 
     <h4 class="mb-3">Overview of the 2027 Application Process and Timeline</h4>
@@ -33,26 +33,26 @@
 
     <p>Any absences or potential conflicts with the required events should be brought to the attention of <a href="mailto:membershipchair@reckclub.org">Omkar Tamhane and Holland Feeney</a>, Ramblin’ Reck Club Recruitment Chairs, no later than Tuesday, January 26th.</p>
 
-<h4 class="mb-2">Probate Requirements</h4>
+    <h4 class="mb-2">Probate Requirements</h4>
 
-<p>Before applying be sure to read the following requirements:</p>
+    <p>Before applying be sure to read the following requirements:</p>
 
-<ul>
-    <li>Applicants may <strong>not</strong> graduate prior to December 2027.</li>
-    <li>Applicants must be able to attend a weekly probate meeting on Monday evenings from 6-7 PM and the full club meeting at 7 PM.</li>
-    <li>Spring and Fall 2027 out-of-town co-ops and study abroad students are not eligible to apply this Reckruitment season. Email <a href="mailto:membershipchair@reckclub.org">Omkar Tamhane and Holland Feeney</a>, Ramblin’ Reck Club Recruitment Chairs, if you have questions or concerns.</li>
-</ul>
+    <ul>
+        <li>Applicants may <strong>not</strong> graduate prior to December 2027.</li>
+        <li>Applicants must be able to attend a weekly probate meeting on Monday evenings from 6-7 PM and the full club meeting at 7 PM.</li>
+        <li>Spring and Fall 2027 out-of-town co-ops and study abroad students are not eligible to apply this Reckruitment season. Email <a href="mailto:membershipchair@reckclub.org">Omkar Tamhane and Holland Feeney</a>, Ramblin’ Reck Club Recruitment Chairs, if you have questions or concerns.</li>
+    </ul>
 
-<h4 class="mb-2">Tips for Reckruitment</h4>
+    <h4 class="mb-2">Tips for Reckruitment</h4>
 
-<ul>
-    <li>Be yourself! We want to get to know you and why you love Georgia Tech!</li>
-    <li>Have fun! The socials and "Get To Know You" events will have fun activities and should not feel like an interview; that's what the interview is for.</li>
-    <li>Meet as many members as possible across the socials and "Get To Know You" events. Don't be afraid to ask a member you already know to introduce you to someone new.</li>
-    <li>Put time and effort into your application. Follow the suggested word counts for each question to make sure you answer it fully.</li>
-</ul>
+    <ul>
+        <li>Be yourself! We want to get to know you and why you love Georgia Tech!</li>
+        <li>Have fun! The socials and "Get To Know You" events will have fun activities and should not feel like an interview; that's what the interview is for.</li>
+        <li>Meet as many members as possible across the socials and "Get To Know You" events. Don't be afraid to ask a member you already know to introduce you to someone new.</li>
+        <li>Put time and effort into your application. Follow the suggested word counts for each question to make sure you answer it fully.</li>
+    </ul>
 
-<h4 class="mb-2" id="written-application">Written Application</h4>
+    <h4 class="mb-2" id="written-application">Written Application</h4>
 
 
     <p>The 2027 Ramblin’ Reck Club application can be found <a href="https://forms.gle/MZznaejGPgLfc56t5" target="blank">here</a>. A completed written application must be submitted no later than <strong>Tuesday, January 26th at 11:59pm</strong>.</p>
@@ -77,31 +77,31 @@
         <li><strong>Saturday, January 23rd from 3:30PM-4:30PM</strong> @ Cypress Theater Student Center</li>
     </ul>
 
-<h4 class="mb-2" id="gtky-events">RRC “Get To Know You” Events (Mandatory)</h4>
+    <h4 class="mb-2" id="gtky-events">RRC “Get To Know You” Events (Mandatory)</h4>
 
     <p>In order to provide applicants a casual setting to interact with Reck Clubbers and get a better feel for the kind of spirit Reck Club has for Georgia Tech, all applicants must attend <strong>one</strong> of the following Get To Know You events. <strong>Please note that applicants need only attend one of the following events</strong> in order to satisfy the recruitment requirements. Make sure to check in when you arrive, you do not need to stay for the entire event duration. All events are alcohol-free.</p>
 
     <ul>
-    <li><strong>Thursday, January 14th</strong> from 7PM-8:30PM @ Cypress Theater Student Center</li>
-    <li><strong>Monday, January 18th</strong> from 7PM-8:30PM @ Ramblin’ Reck Garage</li>
-    <li><strong>Saturday, January 23rd</strong> from 4:30PM-6PM @ Cypress Theater Student Center</li>
-    <li><strong>Thursday, January 28th</strong> from 7PM-8:30PM @ Ramblin’ Reck Garage</li>
+        <li><strong>Thursday, January 14th</strong> from 7PM-8:30PM @ Cypress Theater Student Center</li>
+        <li><strong>Monday, January 18th</strong> from 7PM-8:30PM @ Ramblin’ Reck Garage</li>
+        <li><strong>Saturday, January 23rd</strong> from 4:30PM-6PM @ Cypress Theater Student Center</li>
+        <li><strong>Thursday, January 28th</strong> from 7PM-8:30PM @ Ramblin’ Reck Garage</li>
     </ul>
 
-<h4 class="mb-2" id="first-social">First Social (Invite Only)</h4>
+    <h4 class="mb-2" id="first-social">First Social (Invite Only)</h4>
     <p>Attending this social is your chance as an applicant to meet Reck Clubbers, get a feel for what Ramblin’ Reck Club is all about, ask any questions you may have about the Club or getting involved, and most importantly, sign up for an interview time. No need to stress about this event; be yourself and talk to anyone you do not already know! This event will be on the evening of <strong>Monday, February 1st</strong> (Cypress Theater inside the Student Center). Location information will be sent to selected applicants.</p>
     <p>There are three time slots for the first social: <strong>6PM-7:30PM</strong> and <strong>8PM-9:30PM</strong>. Once you submit the written application, you will receive an email instructing you to fill out your availability. An invitation to one of the three time slots based on reported availability will be sent out after the application period has ended!</p>
 
-<h4 class="mb-2" id="interviews">Interviews (Invite Only)</h4>
+    <h4 class="mb-2" id="interviews">Interviews (Invite Only)</h4>
 
     <p>The interview portion of Reckruitment is designed to allow for Reck Clubbers to get to know applicants on a more personal basis. We want to give each applicant the time to express their ideas, commitment, and personality. The interview portion consists of an individual interview and a group interview. Interviewees will sign up for an interview time slot during check-in at the first social.</p>
     <p>All interview time slots will be between 6:00pm and 10:00pm on February 2nd, 3rd, and 4th.</p>
     <p>Applicants selected for interviews will be notified with further details.</p>
 
-<h4 class="mb-2" id="second-social">Second Social (Invite Only)</h4>
+    <h4 class="mb-2" id="second-social">Second Social (Invite Only)</h4>
     <p>After all interviews have been conducted, applicants will be notified whether they will advance to the next round of Reckruitment. During this second round, applicants will attend a mandatory second social held from <strong>11AM-1:30PM (Location TBA) on Saturday, February 6th</strong>. Further details for this event will be sent out to those invited applicants only.</p>
 
-<hr class="mb-3"> <!--    adds dividing line-->
+    <hr class="mb-3"> <!--    adds dividing line-->
     <p>Any time conflicts with these events should be brought to the attention of <a href="mailto:membershipchair@reckclub.org">Omkar Tamhane and Holland Feeney</a>, Ramblin’ Reck Club Recruitment Chairs, no later than <strong>Tuesday, January 24th</strong>.</p>
 
 
